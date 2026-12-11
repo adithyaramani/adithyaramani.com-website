@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contact · Adithya Ramani</title>
+<meta name="description" content="Adithya Ramani, Chartered Accountant and fintech builder.">
+<link rel="stylesheet" href="../site.css?v=10">
+<script src="compose.js" defer></script>
+
+</head>
+<body>
+<header class="site-header"><nav aria-label="Main navigation"><a href="../">Home</a><a href="../about/">About</a><a href="../work/">Work</a><a href="../contact/" aria-current="page">Contact</a></nav></header>
+<main class="contact-page">
+  <h1 class="visually-hidden">Contact</h1>
+  <div class="contact-grid">
+    <article class="tile email" aria-labelledby="contact-greeting">
+      <div class="contact-greeting">
+        <img src="../assets/portrait.png" alt="" width="44" height="44">
+        <div>
+          <p class="contact-sender">Adithya Ramani</p>
+          <h2 id="contact-greeting">Working on something in fintech? I’d love to hear about it.</h2>
+        </div>
+      </div>
+      <div class="compose">
+        <p class="email-recipient">To <a id="email-link" href="mailto:adithyaramanica@gmail.com">adithyaramanica@gmail.com</a></p>
+        <form id="message-form">
+          <label class="visually-hidden" for="message">Your message</label>
+          <textarea id="message" rows="2" placeholder="Write a message" maxlength="1200"></textarea>
+          <button class="button-look" type="submit">Open in email <span aria-hidden="true">↗</span></button>
+        </form>
+      </div>
+    </article>
+    <article class="tile social social-post">
+      <header class="profile-line"><h2>LinkedIn</h2><span class="mark linkedin" aria-hidden="true">in</span></header>
+      <a class="post-preview" href="../assets/linkedin-post.png" aria-label="Open the LinkedIn screenshot at full size">
+        <img src="../assets/linkedin-post.png" alt="Adithya’s LinkedIn post on digital signature certificates for Indian businesses" width="780" height="1175">
+      </a>
+      <a class="button-look" href="https://www.linkedin.com/in/adithya-ramani/">Connect in LinkedIn <span aria-hidden="true">↗</span></a>
+    </article>
+    <article class="tile social social-code">
+      <header class="profile-line"><h2>GitHub</h2><span class="mark github" aria-hidden="true"><svg viewBox="0 0 16 16"><path fill="currentColor" d="M8 0a8 8 0 0 0-2.53 15.59c.4.07.55-.17.55-.38v-1.49c-2.23.49-2.7-.95-2.7-.95-.36-.93-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.22.82 1.22.82.71 1.22 1.87.87 2.32.67.07-.52.28-.87.51-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.63 7.63 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 8 0Z"/></svg></span></header>
+      <div class="code-window">
+        <p id="code-title">Excel Workbook Combiner · Python</p>
+        <pre tabindex="0" role="region" aria-labelledby="code-title"><code><span>import</span> pandas <span>as</span> pd
+<span>import</span> os
+
+<span>with</span> pd.ExcelWriter(output_file, engine='openpyxl') <span>as</span> writer:
+    <span>for</span> file <span>in</span> os.listdir(folder_path):
+        <span>if</span> file.endswith((".xlsx", ".xls")):
+            file_path = os.path.join(folder_path, file)
+            file_name = os.path.splitext(file)[0]
+            <span>try</span>:
+                excel_data = pd.read_excel(file_path, sheet_name=None)
+
+                <span>for</span> sheet, df <span>in</span> excel_data.items():
+                    new_sheet_name = f"{file_name}_{sheet}"
+                    new_sheet_name = new_sheet_name[:30]
+                    df.to_excel(writer, sheet_name=new_sheet_name, index=False)
+
+            <span>except</span> Exception <span>as</span> e:
+                print(f"Error Processing {file}: {e}")</code></pre>
+      </div>
+      <a class="button-look" href="https://github.com/adithyaramani">View GitHub <span aria-hidden="true">↗</span></a>
+    </article>
+  </div></main>
+</body>
+</html>

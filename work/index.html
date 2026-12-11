@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work · Adithya Ramani</title>
+<meta name="description" content="Adithya Ramani, Chartered Accountant and fintech builder.">
+<link rel="stylesheet" href="../site.css?v=7">
+<script src="../assets/vendor/xlsx-0.20.3.min.js" defer></script><script src="../site.js?v=5" defer></script>
+</head>
+<body>
+<header class="site-header"><nav aria-label="Main navigation"><a href="../">Home</a><a href="../about/">About</a><a href="../work/" aria-current="page">Work</a><a href="../contact/">Contact</a></nav></header>
+<main>
+  <h1 class="visually-hidden">Work</h1>
+  <div class="project-grid">
+    <article class="tile project" id="workbooks">
+      <header class="project-heading">
+        <h2>Excel Workbook Combiner</h2>
+        <p>Turn a folder of spreadsheets into one workbook.</p>
+      </header>
+      <figure class="project-example workbook-example">
+        <figcaption>Sample combined workbook</figcaption>
+        <div class="example-window">
+          <div class="example-title">Combined_Sheet.xlsx</div>
+          <table aria-label="Example April worksheet">
+            <thead><tr><th scope="col">Invoice</th><th scope="col">Month</th><th scope="col">Total</th></tr></thead>
+            <tbody><tr><td>INV-104</td><td>April</td><td>₹1,000</td></tr><tr><td>INV-105</td><td>April</td><td>₹1,500</td></tr></tbody>
+          </table>
+          <div class="sheet-labels"><span>April_Export</span><span>May_Export</span></div>
+        </div>
+      </figure>
+      <div class="actions"><button type="button" data-tool="combine" aria-controls="tool" aria-expanded="false">Try the tool</button><a href="https://github.com/adithyaramani/Python_Scripts_Automation">View source on GitHub</a></div>
+    </article>
+    <article class="tile project" id="reconciliation">
+      <header class="project-heading">
+        <h2>Debtor Reconciliation</h2>
+        <p>Find which customer balances changed in a migration.</p>
+      </header>
+      <figure class="project-example reconciliation-example">
+        <figcaption>Sample reconciliation report</figcaption>
+        <div class="example-window">
+          <div class="example-title">Customer balances · Acme</div>
+          <dl class="comparison-values">
+            <div><dt>Old ledger</dt><dd>₹500</dd></div>
+            <div><dt>New ledger</dt><dd>₹480</dd></div>
+            <div><dt>Difference</dt><dd>₹20</dd></div>
+          </dl>
+          <p class="example-finding">Balance differs</p>
+        </div>
+      </figure>
+      <div class="actions"><button type="button" data-tool="reconcile" aria-controls="tool" aria-expanded="false">Try the tool</button><a href="https://github.com/adithyaramani/Reconciliation_Scripts_With_Python">View source on GitHub</a></div>
+    </article>
+  </div>
+  <section class="tile tool" id="tool" hidden>
+    <h2 tabindex="-1"></h2>
+    <p>Files are processed in this browser. Use Excel files (.xlsx or .xls).</p>
+    <form>
+      <div id="combine-inputs" class="inputs"><label>Excel files <input type="file" name="workbooks" accept=".xlsx,.xls" multiple></label></div>
+      <div id="reconcile-inputs" class="inputs" hidden>
+        <p>Use the first row for column headers. Both exports should use the same currency and balance convention.</p>
+        <div class="source-pair">
+          <fieldset><legend>Old ledger</legend>
+            <label>Excel file <input type="file" name="old-file" accept=".xlsx,.xls"></label>
+            <label>Worksheet name (optional) <input name="old-sheet" placeholder="First worksheet"></label>
+            <label>Debtor column <input name="old-name" value="Name"></label>
+            <label>Balance column <input name="old-balance" value="Net"></label>
+          </fieldset>
+          <fieldset><legend>New ledger</legend>
+            <label>Excel file <input type="file" name="new-file" accept=".xlsx,.xls"></label>
+            <label>Worksheet name (optional) <input name="new-sheet" placeholder="First worksheet"></label>
+            <label>Debtor column <input name="new-name" value="Name"></label>
+            <label>Balance column <input name="new-balance" value="Balance"></label>
+          </fieldset>
+        </div>
+        <label>Tolerance <input type="number" name="tolerance" value="0.01" min="0" step="any"></label>
+      </div>
+      <div class="actions"><button type="submit">Run tool</button><button type="button" id="sample">Try sample data</button></div>
+    </form>
+    <p id="status" role="status"></p>
+    <div id="result"></div>
+    <button type="button" id="download" hidden>Download Excel result</button>
+  </section></main>
+</body>
+</html>
